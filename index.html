@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nilasish Goswami - Professional Resume</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* Indian Tricolor-inspired gradient: Light Green, Light Saffron, White */
+            background:
+                /* Base tricolor gradient */
+                linear-gradient(135deg, #98FB98 0%, #FFF8DC 25%, #FFD700 50%, #FFF8DC 75%, #FFFFFF 100%),
+                /* Subtle radial saffron overlay */
+                radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(152, 251, 152, 0.25) 0%, transparent 50%),
+                /* Soft white shimmer */
+                linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%);
+            background-size: 400% 400%, 200% 200%, 200% 200%, 100% 100%;
+            animation: tricolorShift 15s ease infinite, shimmer 3s linear infinite;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 215, 0, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(152, 251, 152, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+            animation: floatParticles 20s linear infinite;
+        }
+
+        @keyframes tricolorShift {
+            0% { background-position: 0% 50%, 20% 80%, 80% 20%, 0% 0%; }
+            50% { background-position: 100% 50%, 80% 20%, 20% 80%, 100% 100%; }
+            100% { background-position: 0% 50%, 20% 80%, 80% 20%, 0% 0%; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        @keyframes floatParticles {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.5; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.95) 0%, rgba(152, 251, 152, 0.95) 50%, rgba(255,255,255,0.95) 100%);
+            backdrop-filter: blur(15px);
+            color: #2d5016;
+            padding: 30px 40px;
+            text-align: left;
+            position: relative;
+        }
+
+        .top-line {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .name-title {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        h1 {
+            font-size: 2.4em;
+            margin: 0;
+            font-weight: 600;
+            letter-spacing: 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .designation {
+            font-size: 1.05em;
+            margin: 0;
+            opacity: 0.95;
+            font-weight: 500;
+            color: #2d5016;
+        }
+
+        .contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.95em;
+            margin-top: 10px;
+        }
+
+        .contact span,
+        .contact a {
+            color: #2d5016;
+        }
+
+        .contact a {
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .content {
+            padding: 40px 40px 35px;
+        }
+
+        section {
+            margin-bottom: 28px;
+        }
+
+        h2 {
+            position: relative;
+            font-size: 1.2em;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #2d5016, #d4a017);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #98FB98, #FFD700, #FFFFFF);
+            border-radius: 2px;
+        }
+
+        p {
+            margin: 0 0 6px;
+            font-size: 0.95em;
+        }
+
+        .skills-list {
+            font-size: 0.9em;
+        }
+
+        .skills-list strong {
+            font-weight: 600;
+        }
+
+        .role-title {
+            font-weight: 600;
+            font-size: 0.98em;
+        }
+
+        .company-line {
+            font-size: 0.9em;
+            font-weight: 500;
+            color: #555;
+        }
+
+        ul {
+            padding-left: 18px;
+            margin: 6px 0 4px;
+        }
+
+        li {
+            margin-bottom: 4px;
+            font-size: 0.9em;
+        }
+
+        .sub-role {
+            margin-top: 8px;
+        }
+
+        .edu-item,
+        .cert-item,
+        .extra-item {
+            font-size: 0.9em;
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            header {
+                padding: 25px 20px;
+            }
+            .content {
+                padding: 25px 20px 20px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+        }
+
+        @media print {
+            body {
+                background: white !important;
+                animation: none !important;
+            }
+            body::before {
+                display: none;
+            }
+            .container {
+                box-shadow: none;
+                background: white;
+                margin: 0;
+                border-radius: 0;
+                border: none;
+            }
+            header {
+                background: linear-gradient(135deg, #FFD700 0%, #98FB98 100%) !important;
+                color: #000 !important;
+            }
+            h2 {
+                -webkit-background-clip: initial !important;
+                -webkit-text-fill-color: #000 !important;
+                background: none !important;
+                color: #2d5016 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="top-line">
+                <div class="name-title">
+                    <h1>Nilasish Goswami</h1>
+                    <p class="designation">PROGRAM MANAGEMENT | PROGRAM OPERATIONS | ENTERPRISE DELIVERY</p>
+                </div>
+                <div class="contact">
+                    <span>Bengaluru, India</span>
+                    <span>|</span>
+                    <a href="mailto:nilasishg0@gmail.com">📧 nilasishg0@gmail.com</a>
+                    <span>|</span>
+                    <span>📱 +91 9686748738</span>
+                    <span>|</span>
+                    <a href="https://www.linkedin.com/in/nilasish-goswami-csm%C2%AE-772558183/" target="_blank">💼 LinkedIn</a>
+                    <span>|</span>
+                    <a href="https://github.com/nilasishg" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            <!-- PROFESSIONAL SUMMARY -->
+            <section id="summary">
+                <h2>Professional Summary</h2>
+                <p>Operations and program delivery professional with experience across enterprise training, placement operations, stakeholder coordination, workflow standardization, and reporting.</p>
+                <p>Experience supporting cross-functional execution through program plans, SOPs, trackers, dashboards, escalation handling, and status communication.</p>
+                <p>Strong background in translating business requirements into structured execution plans, monitoring timelines and deliverables, and driving operational follow-through across internal teams and external stakeholders.</p>
+                <p>Hands-on experience using Excel and Google Sheets for tracking, analysis, dashboards, and reporting.</p>
+                <p>Certified Scrum Master with exposure to workflow automation and process improvement.</p>
+            </section>
+
+            <!-- CORE STRENGTHS -->
+            <section id="core-strengths">
+                <h2>Core Strengths</h2>
+                <p class="skills-list">
+                    Program Coordination · Program Planning · Timeline Tracking · Cross-Functional Coordination · Stakeholder Communication · Status Reporting · Escalation Management · SOP Development · Process Improvement · Dashboarding · Metrics Reporting · Excel · Google Sheets · Jira · Power BI · Agile Delivery · Scrum · Placement Operations · Enterprise Delivery
+                </p>
+            </section>
+
+            <!-- PROFESSIONAL EXPERIENCE -->
+            <section id="experience">
+                <h2>Professional Experience</h2>
+
+                <div class="exp-block">
+                    <p class="role-title">Sr. Enterprise Delivery Associate – B2B Operations &amp; Staff Augmentation</p>
+                    <p class="company-line">StarAgile Consulting Pvt. Ltd., Bengaluru, India | Sept 2024 – Present</p>
+                    <ul>
+                        <li>Support end-to-end execution of enterprise training and hiring programs by converting business priorities into structured delivery plans, execution workflows, and governance routines.</li>
+                        <li>Coordinate across internal teams including delivery, L&amp;D, business teams, and placement stakeholders to align timelines, responsibilities, and program execution requirements.</li>
+                        <li>Manage post-sales delivery workflows for enterprise accounts, including issue tracking, escalation handling, follow-through, and resolution support.</li>
+                        <li>Maintain SOPs, templates, trackers, and reporting structures to improve execution consistency across multiple B2B cohorts.</li>
+                        <li>Plan and execute training and hiring program operations, including cohort planning, cloud/lab coordination, cost planning support, execution tracking, and post-program follow-up.</li>
+                        <li>Work with senior stakeholders and client-facing teams to align on learning outcomes, hiring requirements, progress updates, risks, and success metrics.</li>
+                        <li>Track delivery progress, surface operational risks, and support decision-making through dashboards, spreadsheets, and AI-enabled workflow systems.</li>
+                        <li>Contribute to high account retention and client satisfaction through structured governance and timely issue resolution, including a 98% renewal rate and 8.5/10 NPS in enterprise accounts.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-block sub-role">
+                    <p class="role-title">Executive – Agile &amp; Cloud Placement</p>
+                    <p class="company-line">StarAgile Consulting Pvt. Ltd., Bengaluru, India | Sept 2024 – Present</p>
+                    <ul>
+                        <li>Managed hiring and placement operations across sourcing, screening, interview coordination, and partner communication workflows.</li>
+                        <li>Coordinated with internal teams and external hiring partners to maintain progress across placement pipelines and fulfillment commitments.</li>
+                        <li>Expanded the hiring partner network from 4 to 20+ companies, improving the placement ecosystem and candidate opportunity flow.</li>
+                        <li>Tracked funnel movement, identified drop-off points, and used operational data to improve progression and execution quality.</li>
+                        <li>Supported revenue and retention outcomes through improved placement operations, partner management, and program coordination, contributing to ₹7.5 Cr in revenue and ₹5 Cr in retention.</li>
+                        <li>Maintained trackers and execution workflows to support timely communication, interview scheduling, and stakeholder follow-up.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-block sub-role">
+                    <p class="role-title">Sales Executive</p>
+                    <p class="company-line">LearnVista Pvt. Ltd., Bengaluru, India | June 2024 – August 2024</p>
+                    <p class="company-line">Valueleaf Pvt. Ltd., Bengaluru, India | Oct 2023 – Nov 2023</p>
+                    <p class="company-line">BYJU’S Pvt. Ltd., Bengaluru, India | Oct 2022 – Feb 2023</p>
+                    <ul>
+                        <li>Conducted client need assessments and delivered personalized financial solutions, contributing to sales growth.</li>
+                        <li>Managed the full sales lifecycle—lead generation, client engagement, and post-sale follow-ups.</li>
+                        <li>Used CRM systems and Excel analytics to track performance metrics and improve conversion outcomes.</li>
+                        <li>Strengthened client relationships, ensuring clear communication and service compliance.</li>
+                        <li>Managed documentation and coordination with internal teams for SLA adherence and timely resolution.</li>
+                        <li>Analyzed market trends to align educational offerings with customer needs.</li>
+                        <li>Collaborated across teams to optimize learning solutions and enhance sales performance.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- KEY PROJECTS -->
+            <section id="projects">
+                <h2>Key Projects</h2>
+
+                <div class="proj-item">
+                    <p class="role-title">Lead Generation Automation Workflow – StarAgile Consulting Pvt. Ltd. | Oct 2025</p>
+                    <p>This project implements a fully automated lead-generation pipeline that captures, processes, and qualifies leads from multiple web sources using Flask, Make.com, OpenAI, and Google Sheets. The system is designed for StarAgile's LeadGen operations and can be scaled across different niches (jobs, B2B companies, training leads, etc.) by modifying extraction criteria and filters.</p>
+                    <p><strong>Link:</strong> <a href="https://nilasishg.github.io/LeadGen-Automation/" target="_blank">https://nilasishg.github.io/LeadGen-Automation/</a></p>
+                    <p><strong>Skills:</strong> End-to-End Project Ownership, Process Design &amp; Workflow Automation, Solution Architecture Thinking, Stakeholder-Centric Thinking, Automation &amp; AI Implementation Strategy, Risk Management &amp; Control, Data Structuring &amp; Governance, Agile Delivery Exposure</p>
+                </div>
+
+                <div class="proj-item">
+                    <p class="role-title">Case Study: Refyne India | Oct 2025</p>
+                    <p>Focused on solving the issue of employees running out of money before payday, leading to stress and reduced productivity. Designed actionable solutions to help employees manage finances wisely and plan withdrawals responsibly.</p>
+                    <p><strong>Skills:</strong> Project Documentation, Project Planning, Project Management, Project Plans</p>
+                </div>
+
+                <div class="proj-item">
+                    <p class="role-title">LeadSpy Pro | Dec 2023</p>
+                    <p>Designed a lead management web app for HSR Motors to replace manual tracking. The solution improved collaboration, efficiency, and decision-making through real-time insights.</p>
+                    <p><strong>Skills:</strong> Figma, Project Documentation, Canva, Attention to Detail</p>
+                </div>
+            </section>
+
+            <!-- EDUCATION -->
+            <section id="education">
+                <h2>Education</h2>
+                <p class="edu-item"><strong>Bachelor of Computer Application</strong> – Assam University, Silchar, India | 2016 – 2019</p>
+                <p class="edu-item">Major: Computer Application | GPA: 5.1/10</p>
+            </section>
+
+            <!-- CERTIFICATIONS -->
+            <section id="certifications">
+                <h2>Certifications &amp; Professional Development</h2>
+                <p class="cert-item">Certified Scrum Master – Scrum Alliance (Nov 2025)</p>
+                <p class="cert-item">Agile Project Management Professional Certificate – Atlassian (Oct 2025)</p>
+                <p class="cert-item">Aha! Product Management Professional Certificate – Aha! (Oct 2025)</p>
+                <p class="cert-item">Business Analyst &amp; Project Manager Collaboration – IIBA (Oct 2025)</p>
+                <p class="cert-item">Jira Project Management – Great Learning (Jan 2024)</p>
+                <p class="cert-item">Product Management – Great Learning (Dec 2023)</p>
+                <p class="cert-item">POSH Certification – Keka Academy (Mar 2025)</p>
+                <p class="cert-item">SQL Essential Training – LinkedIn &amp; NASBA (Oct 2025)</p>
+                <p class="cert-item">Project Management Foundations (Complete Series) – LinkedIn (Aug–Sep 2025)</p>
+                <p class="cert-item">Microsoft 365 Copilot Series (Word, Excel, PowerPoint, Teams, Outlook) – LinkedIn (Jul 2025)</p>
+                <p class="cert-item">Generative AI for Supply Chain Professional Certificate – CSCMP &amp; LinkedIn (Nov 2025)</p>
+                <p class="cert-item">Generative AI for Marketing Professional Certificate – American Marketing Association (Nov 2025)</p>
+                <p class="cert-item">Operations Management Professional Certificate – Jack Welch Management Institute (Feb 2026)</p>
+            </section>
+
+            <!-- ADDITIONAL INFORMATION -->
+            <section id="additional">
+                <h2>Additional Information</h2>
+                <p class="extra-item"><strong>Languages:</strong> English (Fluent), Hindi (Native), Bengali (Conversational)</p>
+                <p class="extra-item"><strong>Professional Affiliations:</strong> Member, Scrum Alliance</p>
+                <p class="extra-item"><strong>Availability:</strong> Immediate</p>
+            </section>
+        </div>
+    </div>
+</body>
+</html>
